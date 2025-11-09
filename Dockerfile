@@ -1,17 +1,17 @@
-# Usa la imagen oficial de Keycloak
+# Imagen oficial de Keycloak (última versión estable)
 FROM quay.io/keycloak/keycloak:26.0.0
 
-# Configura modo de inicio
+# Activar características útiles
 ENV KC_HEALTH_ENABLED=true
 ENV KC_METRICS_ENABLED=true
 ENV KC_DB=dev-mem
 
-# Crea un admin por defecto
+# Credenciales del administrador
 ENV KEYCLOAK_ADMIN=admin
 ENV KEYCLOAK_ADMIN_PASSWORD=admin123
 
-# Expone el puerto
+# Exponer el puerto 8080
 EXPOSE 8080
 
-# Comando para iniciar Keycloak
+# Iniciar Keycloak en modo desarrollo
 ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start-dev"]
